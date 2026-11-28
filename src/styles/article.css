@@ -1,0 +1,265 @@
+@layer components {
+  /* Section heads: a roman numeral on a hairline, then the title. */
+  .section h2 {
+    display: grid;
+    gap: var(--space-2xs);
+    font-size: var(--step-3);
+    font-variation-settings: 'opsz' 72;
+    margin-block-end: var(--space-xs);
+  }
+
+  .section__num {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--step-0);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+  }
+
+  /* Drop cap: initial-letter where supported, a sized float elsewhere. */
+  .has-dropcap::first-letter {
+    float: inline-start;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 4.05em;
+    line-height: 0.8;
+    margin: 0.08em 0.08em 0 0;
+    color: var(--accent);
+    font-variation-settings: 'opsz' 96;
+    /* ::first-letter inherits from ::first-line; undo its small caps. */
+    font-variant-caps: normal;
+    letter-spacing: 0;
+  }
+
+  @supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+    .has-dropcap::first-letter {
+      float: none;
+      font-size: 1em;
+      line-height: 1;
+      margin: 0 0.12em 0 0;
+      -webkit-initial-letter: 3;
+      initial-letter: 3;
+    }
+  }
+
+  .has-dropcap::first-line {
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+  }
+
+  /* Pull quotes ---------------------------------------------------- */
+  .pullquote {
+    margin-block: var(--space-xl);
+    padding-block: var(--space-m);
+    border-block: 1px solid var(--ink);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--step-2);
+    font-weight: 400;
+    line-height: 1.18;
+    font-variation-settings: 'opsz' 48;
+    text-wrap: balance;
+    color: var(--ink);
+
+    p {
+      hyphens: manual;
+      text-wrap: balance;
+    }
+    p::before {
+      content: '“';
+      color: var(--accent);
+      margin-inline-start: -0.45em;
+    }
+    p::after {
+      content: '”';
+      color: var(--accent);
+    }
+
+    @media (width >= 62rem) {
+      grid-column: text-start / margin-end;
+      font-size: var(--step-3);
+      padding-inline-start: 0.6em;
+    }
+  }
+
+  /* The margin variant sits in the sidenote column beside the text. */
+  @media (width >= 62rem) {
+    .pullquote--margin {
+      grid-column: margin;
+      grid-row: span 2;
+      align-self: start;
+      margin-block: 0.4em 0;
+      padding: var(--space-s) 0 0;
+      border-block-end: 0;
+      border-block-start: 3px solid var(--accent);
+      font-size: var(--step-1);
+    }
+  }
+
+  /* Sidenotes ------------------------------------------------------- */
+  .note-ref {
+    display: inline-grid;
+    place-items: center;
+    vertical-align: super;
+    min-width: 1.45em;
+    height: 1.45em;
+    margin-inline: 0.12em 0.05em;
+    padding: 0 0.3em;
+    border: 1px solid color-mix(in oklch, var(--accent) 60%, transparent);
+    border-radius: 99px;
+    background: color-mix(in oklch, var(--accent) 10%, transparent);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.6em;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    /* 24px target: pad the hit area without moving the line box. */
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -0.55em;
+    }
+
+    /* Open state: the note right after the button is showing as a popover. */
+    &:hover,
+    &:has(+ .sidenote:popover-open) {
+      background: var(--accent);
+      color: var(--paper);
+    }
+  }
+
+  .sidenote {
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: var(--ink-soft);
+    hyphens: auto;
+
+    i {
+      color: var(--ink);
+    }
+  }
+
+  .sidenote__num {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--accent);
+    margin-inline-end: 0.3em;
+  }
+
+  /* Narrow screens: the note is a popover card. Without anchor
+     positioning it docks to the bottom of the viewport. */
+  .sidenote:popover-open {
+    position: fixed;
+    inset: auto var(--gutter) var(--space-s);
+    margin: 0;
+    width: auto;
+    max-width: 34rem;
+    margin-inline: auto;
+    padding: var(--space-s) var(--space-m);
+    border: 1px solid var(--rule);
+    border-radius: 0.4rem;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 1rem 2.5rem var(--shadow);
+  }
+
+  @supports (position-area: block-end) {
+    .sidenote:popover-open {
+      inset: auto;
+      margin: 0.5rem 0;
+      width: min(22rem, calc(100vw - 2 * var(--gutter)));
+      position-area: block-end span-inline-end;
+      position-try-fallbacks:
+        flip-block,
+        flip-inline,
+        flip-block flip-inline;
+    }
+  }
+
+  /* Wide screens: the same element moves into the margin column and stays
+     visible; notes.ts switches the popover behaviour off. It is absolutely
+     positioned from its static position, so it lines up with the line that
+     cites it without stretching the paragraph (a float would, because grid
+     items contain their floats). */
+  @media (width >= 62rem) {
+    .section > p:has(.sidenote) {
+      position: relative;
+    }
+
+    .sidenote {
+      display: inline;
+      position: absolute;
+      inset: auto;
+      inset-inline-start: calc(100% + var(--margin-gap));
+      width: var(--margin-w);
+      height: auto;
+      margin: 0.35em 0 0;
+      padding: 0 0 0 var(--space-2xs);
+      border: 0;
+      border-inline-start: 1px solid var(--rule);
+      background: none;
+      overflow: visible;
+      color: var(--ink-soft);
+      transition:
+        border-color 0.4s,
+        color 0.4s;
+    }
+
+    .sidenote.is-flashed {
+      border-inline-start-color: var(--accent);
+      color: var(--ink);
+    }
+  }
+
+  .end-mark {
+    text-align: center;
+    color: var(--accent);
+    font-size: var(--step-0);
+    margin-block-start: var(--space-l);
+  }
+
+  /* Sources --------------------------------------------------------- */
+  .sources {
+    font-size: var(--step--1);
+
+    h2 {
+      font-size: var(--step-2);
+    }
+  }
+
+  .sources__intro {
+    color: var(--ink-soft);
+  }
+
+  .sources__list {
+    padding-inline-start: 1.6em;
+    display: grid;
+    gap: var(--space-2xs);
+    color: var(--ink-soft);
+
+    li::marker {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      color: var(--accent);
+    }
+
+    a {
+      word-break: break-word;
+    }
+  }
+}

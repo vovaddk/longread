@@ -1,0 +1,262 @@
+/* ------------------------------------------------------------------
+   All motion lives here, behind two gates:
+   1. prefers-reduced-motion: no-preference: with "reduce", none of
+      this file applies and the page is completely still.
+   2. @supports for scroll-driven animations (with the animation-range
+      check that filters out partial implementations). Engines without
+      them get static figures; the scrollytelling and the progress bar
+      fall back to small scripts (enhance/scrolly.ts, progress.ts).
+   ------------------------------------------------------------------ */
+@layer motion {
+  @media (prefers-reduced-motion: no-preference) {
+    .chart__data::details-content {
+      transition:
+        block-size 0.35s var(--ease-out),
+        content-visibility 0.35s allow-discrete;
+    }
+
+    /* The lamp in figure 3 runs only when the reader switches it on. */
+    .chart--rhythm:has(#rhythm-play:checked) {
+      :is(.lamp__glow, .lamp__core) {
+        animation: var(--lamp-keyframes) var(--rhythm-window) linear infinite;
+      }
+      .playhead {
+        opacity: 1;
+        animation: var(--playhead-keyframes) var(--rhythm-window) linear infinite;
+      }
+    }
+
+    @supports (animation-timeline: scroll()) {
+      .progress__bar {
+        animation: grow-progress linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      /* Hero: the beam swings up and the title drifts as the hero leaves. */
+      .hero {
+        view-timeline: --hero block;
+      }
+      .hero__beam {
+        animation: beam-sweep linear both;
+        animation-timeline: --hero;
+        animation-range: exit 0% exit 100%;
+      }
+      .hero__text {
+        animation: hero-drift linear both;
+        animation-timeline: --hero;
+        animation-range: exit 0% exit 80%;
+      }
+
+      /* Section heads and pull quotes ease in as they enter. */
+      .section h2,
+      .pullquote {
+        animation: rise-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 90%;
+      }
+
+      /* Figure 2: bars grow from the axis. */
+      .chart--orders {
+        view-timeline: --orders block;
+      }
+      .chart--orders .bar__rect {
+        transform-box: fill-box;
+        transform-origin: 0 50%;
+        animation: grow-x linear both;
+        animation-timeline: --orders;
+        animation-range: entry 30% cover 50%;
+      }
+      .chart--orders .bar:nth-child(odd) .bar__rect {
+        animation-range: entry 40% cover 55%;
+      }
+
+      /* Figure 4: curves draw themselves (pathLength="1" in the markup). */
+      .chart--range {
+        view-timeline: --range block;
+      }
+      .chart--range .curve polyline {
+        stroke-dasharray: 1;
+        animation: draw linear both;
+        animation-timeline: --range;
+        animation-range: entry 35% cover 55%;
+      }
+
+      /* Scrollytelling: each step publishes a view timeline; the scenes,
+         which live in a different subtree, read them via timeline-scope. */
+      .scrolly.is-pinned {
+        timeline-scope: --s1, --s2, --s3, --s4, --s5, --s6;
+
+        .step:nth-child(1) {
+          view-timeline: --s1 block;
+        }
+        .step:nth-child(2) {
+          view-timeline: --s2 block;
+        }
+        .step:nth-child(3) {
+          view-timeline: --s3 block;
+        }
+        .step:nth-child(4) {
+          view-timeline: --s4 block;
+        }
+        .step:nth-child(5) {
+          view-timeline: --s5 block;
+        }
+        .step:nth-child(6) {
+          view-timeline: --s6 block;
+        }
+
+        .scene {
+          transition: none;
+          animation: scene-mid linear both;
+          animation-range: cover 0% cover 100%;
+        }
+        .scene[data-scene='1'] {
+          animation-name: scene-first;
+          animation-timeline: --s1;
+        }
+        .scene[data-scene='2'] {
+          animation-timeline: --s2;
+        }
+        .scene[data-scene='3'] {
+          animation-timeline: --s3;
+        }
+        .scene[data-scene='4'] {
+          animation-timeline: --s4;
+        }
+        .scene[data-scene='5'] {
+          animation-timeline: --s5;
+        }
+        .scene[data-scene='6'] {
+          animation-name: scene-last;
+          animation-timeline: --s6;
+        }
+
+        .spinner {
+          animation: spin linear both;
+          animation-timeline: --s6;
+          animation-range: cover 25% cover 100%;
+        }
+
+        .ray--useful,
+        .ray--caught {
+          stroke-dasharray: 1400;
+          animation: ray-run linear both;
+          animation-range: cover 10% cover 45%;
+        }
+        .scene[data-scene='1'] :is(.ray--useful, .ray--caught) {
+          animation-timeline: --s1;
+        }
+        .scene[data-scene='2'] :is(.ray--useful, .ray--caught) {
+          animation-timeline: --s2;
+        }
+        .scene[data-scene='3'] :is(.ray--useful, .ray--caught) {
+          animation-timeline: --s3;
+        }
+        .scene[data-scene='4'] :is(.ray--useful, .ray--caught) {
+          animation-timeline: --s4;
+        }
+        .scene[data-scene='5'] :is(.ray--useful, .ray--caught) {
+          animation-timeline: --s5;
+        }
+      }
+    }
+  }
+
+  @keyframes grow-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes beam-sweep {
+    from {
+      rotate: 0deg;
+    }
+    to {
+      rotate: -16deg;
+    }
+  }
+  @keyframes hero-drift {
+    to {
+      translate: 0 -12vh;
+      opacity: 0.2;
+    }
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      translate: 0 1.25rem;
+    }
+  }
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes ray-run {
+    from {
+      stroke-dashoffset: 1400;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes spin {
+    to {
+      rotate: 270deg;
+    }
+  }
+  @keyframes scene-first {
+    0%,
+    68% {
+      opacity: 1;
+    }
+    82%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes scene-mid {
+    0%,
+    18% {
+      opacity: 0;
+    }
+    32%,
+    68% {
+      opacity: 1;
+    }
+    82%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes scene-last {
+    0%,
+    18% {
+      opacity: 0;
+    }
+    32%,
+    100% {
+      opacity: 1;
+    }
+  }
+}
+
+/* Under reduced motion the lamp switch would do nothing, so it is hidden. */
+@media (prefers-reduced-motion: reduce) {
+  .switch {
+    display: none;
+  }
+}

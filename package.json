@@ -1,0 +1,43 @@
+{
+  "name": "longread",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A long-form interactive feature story about lighthouse lenses, built to show modern CSS: subgrid, scroll-driven animations, popovers, accessible SVG charts.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4791 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "playwright test --project=chromium",
+    "lighthouse": "npm run build && node scripts/lighthouse.mjs",
+    "screenshots": "playwright test --project=screenshots",
+    "fonts:measure": "node scripts/measure-fonts.mjs",
+    "gif": "npm run build && node scripts/record-gif.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "chrome-launcher": "^1.2.3",
+    "eslint": "^10.15.0",
+    "gifenc": "^1.0.3",
+    "globals": "^17.14.0",
+    "lighthouse": "^13.6.0",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@oddbird/popover-polyfill": "^0.7.3"
+  }
+}

@@ -1,0 +1,241 @@
+@layer components {
+  /* ----------------------------------------------------------------
+     Scrollytelling. Default (no JS): a plain figure followed by the six
+     steps as text. With JS, .is-pinned turns it into a sticky stage that
+     the step cards scroll over; motion.css drives the scenes with view
+     timelines, or enhance/scrolly.ts sets data-scene as a fallback.
+     ---------------------------------------------------------------- */
+  .scrolly__stage {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    margin-block-start: var(--space-l);
+  }
+
+  .scrolly__figure {
+    grid-column: wide;
+    margin: 0;
+    container: lens / inline-size;
+  }
+
+  /* On small screens the diagram's labels would shrink below legibility;
+     the step text carries the same information, so they are dropped. */
+  @container lens (width < 34rem) {
+    .lens-svg .lbl {
+      display: none;
+    }
+  }
+
+  .scrolly__sticky {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .scrolly__sticky figcaption {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+
+  .lens-svg {
+    width: 100%;
+    height: auto;
+    max-height: 70svh;
+    font-family: var(--font-mono);
+    font-stretch: 87.5%;
+
+    .scene {
+      opacity: 0;
+    }
+    .horizon {
+      stroke: var(--rule);
+      stroke-dasharray: 3 5;
+    }
+    .lbl {
+      fill: var(--ink-soft);
+      font-size: 13px;
+    }
+    .ray {
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ray--useful {
+      stroke: var(--signal);
+      stroke-width: 2.2;
+    }
+    .ray--waste {
+      stroke: color-mix(in oklch, var(--ink-soft) 45%, transparent);
+      stroke-dasharray: 2 4;
+    }
+    .ray--caught {
+      stroke: var(--accent);
+      stroke-width: 2.2;
+    }
+    .mirror {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 5;
+      stroke-linecap: round;
+    }
+    .glass {
+      fill: var(--glass);
+      stroke: var(--glass-edge);
+      stroke-width: 1.5;
+      stroke-linejoin: round;
+    }
+    .ghost {
+      fill: none;
+      stroke: var(--glass-edge);
+      stroke-width: 1;
+      stroke-dasharray: 4 4;
+      opacity: 0.7;
+    }
+    .flame__halo {
+      fill: color-mix(in oklch, var(--signal) 35%, transparent);
+    }
+    .flame__core {
+      fill: var(--signal);
+      stroke: var(--accent);
+      stroke-width: 2;
+    }
+    .lens-ring {
+      fill: none;
+      stroke: var(--glass-edge);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 4;
+    }
+    .panel circle {
+      fill: var(--glass);
+      stroke: var(--glass-edge);
+      stroke-width: 1.2;
+    }
+    .beam {
+      fill: color-mix(in oklch, var(--signal) 42%, transparent);
+    }
+    .spinner {
+      transform-box: view-box;
+      transform-origin: 300px 260px;
+    }
+  }
+
+  /* Which scene is shown when nothing scroll-driven is running. */
+  .scrolly__stage:is([data-scene='1']) .scene[data-scene='1'],
+  .scrolly__stage:is([data-scene='2']) .scene[data-scene='2'],
+  .scrolly__stage:is([data-scene='3']) .scene[data-scene='3'],
+  .scrolly__stage:is([data-scene='4']) .scene[data-scene='4'],
+  .scrolly__stage:is([data-scene='5']) .scene[data-scene='5'],
+  .scrolly__stage:is([data-scene='6']) .scene[data-scene='6'] {
+    opacity: 1;
+  }
+
+  .scrolly__steps {
+    grid-column: text;
+    list-style: none;
+    padding: 0;
+    margin-block-start: var(--space-m);
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  .step__label {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-stretch: 87.5%;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-block-end: 0.3em;
+  }
+
+  /* ---------------------------- pinned ---------------------------- */
+  .scrolly.is-pinned {
+    .scrolly__stage {
+      margin-block-start: var(--space-m);
+    }
+
+    .scrolly__figure {
+      grid-row: 1;
+    }
+
+    .scrolly__sticky {
+      position: sticky;
+      inset-block-start: var(--masthead-h);
+      height: calc(100svh - var(--masthead-h));
+      grid-template-rows: minmax(0, 1fr) auto;
+      align-content: start;
+      padding-block: var(--space-s);
+    }
+
+    .lens-svg {
+      max-height: 52svh;
+      min-height: 0;
+      align-self: start;
+    }
+
+    .scrolly__steps {
+      grid-column: wide;
+      grid-row: 1;
+      z-index: 1;
+      margin: 0;
+      gap: 0;
+      pointer-events: none;
+    }
+
+    .step {
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      padding-block: 0 14svh;
+    }
+
+    .step:first-child {
+      min-height: 85svh;
+    }
+
+    .step__card {
+      pointer-events: auto;
+      max-width: 26rem;
+      padding: var(--space-s) var(--space-m);
+      background: color-mix(in oklch, var(--paper) 94%, transparent);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--rule);
+      border-radius: 0.4rem;
+      box-shadow: 0 0.75rem 2rem var(--shadow);
+      font-size: var(--step--1);
+      line-height: 1.55;
+    }
+
+    @media (width >= 62rem) {
+      .scrolly__sticky {
+        grid-template-columns: minmax(16rem, 0.8fr) 1.2fr;
+        grid-template-rows: minmax(0, 1fr) auto;
+      }
+      .lens-svg {
+        grid-column: 2;
+        grid-row: 1;
+        max-height: none;
+        height: 100%;
+        align-self: stretch;
+      }
+      .scrolly__sticky figcaption {
+        grid-column: 2;
+      }
+      .step {
+        align-items: center;
+        padding-block: 0;
+      }
+      .step__card {
+        max-width: min(24rem, 40%);
+        font-size: var(--step-0);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scrolly.is-pinned .scene {
+      transition: opacity 0.45s var(--ease-out);
+    }
+  }
+}

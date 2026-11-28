@@ -1,0 +1,506 @@
+@layer layout {
+  /* ----------------------------------------------------------------
+     The magazine grid. One set of named lines, redefined per
+     breakpoint; every nested level uses subgrid, so a figure deep in a
+     section still lands on the page's own text/margin/wide lines.
+     ---------------------------------------------------------------- */
+  .page {
+    display: grid;
+    grid-template-columns:
+      [full-start body-start] minmax(var(--gutter), 1fr)
+      [toc-start toc-end wide-start text-start] minmax(0, var(--text-w))
+      [text-end margin-start margin-end wide-end] minmax(var(--gutter), 1fr)
+      [full-end];
+
+    @media (width >= 62rem) {
+      grid-template-columns:
+        [full-start body-start] minmax(var(--gutter), 1fr)
+        [toc-start toc-end wide-start text-start] minmax(0, var(--text-w))
+        [text-end] var(--margin-gap)
+        [margin-start] var(--margin-w)
+        [margin-end wide-end] minmax(var(--gutter), 1fr)
+        [full-end];
+    }
+
+    @media (width >= 80rem) {
+      grid-template-columns:
+        [full-start] minmax(var(--gutter), 1fr)
+        [toc-start] var(--toc-w)
+        [toc-end] var(--toc-gap)
+        [body-start wide-start text-start] minmax(0, var(--text-w))
+        [text-end] var(--margin-gap)
+        [margin-start] var(--margin-w)
+        [margin-end wide-end] minmax(var(--gutter), 1fr)
+        [full-end];
+    }
+  }
+
+  .article {
+    grid-column: full;
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: [hero] auto [body] auto;
+  }
+
+  .article__body {
+    grid-column: body-start / full-end;
+    grid-row: body;
+    display: grid;
+    grid-template-columns: subgrid;
+    padding-block-end: var(--space-2xl);
+  }
+
+  .section {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-content: start;
+    padding-block-start: var(--space-2xl);
+    scroll-margin-top: var(--masthead-h);
+
+    > * {
+      grid-column: text;
+    }
+    > * + * {
+      margin-block-start: var(--space-s);
+    }
+  }
+
+  /* ----------------------------------------------------------------
+     Masthead
+     ---------------------------------------------------------------- */
+  .masthead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: var(--masthead-h);
+    padding-inline: var(--gutter);
+    background: color-mix(in oklch, var(--paper) 88%, transparent);
+    backdrop-filter: blur(12px) saturate(1.2);
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .masthead__brand {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+    font-variation-settings: 'opsz' 28;
+  }
+
+  .masthead__the {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .masthead__demo {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-stretch: 87.5%;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.25em 0.6em;
+    border: 1px solid var(--rule);
+    border-radius: 99px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+
+    @media (width < 30rem) {
+      display: none;
+    }
+  }
+
+  .masthead__section {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-stretch: 87.5%;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    @media (width < 48rem) {
+      visibility: hidden;
+    }
+  }
+
+  .masthead__tools {
+    display: flex;
+    gap: var(--space-3xs);
+    margin-inline-start: auto;
+  }
+
+  .tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    min-height: 2.5rem;
+    min-width: 2.5rem;
+    justify-content: center;
+    padding: 0.3em 0.75em;
+    border: 1px solid transparent;
+    border-radius: 99px;
+    background: none;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-stretch: 87.5%;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--rule);
+    }
+
+    svg {
+      width: 1.35rem;
+      height: 1.35rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+    }
+  }
+
+  /* Theme toggle: show the icon and label for the scheme you'd switch to.
+     The selectors follow the meta override and fall back to the system. */
+  .tool--theme {
+    padding-inline: 0.5em;
+
+    .icon-sun,
+    .label-to-light {
+      display: none;
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(meta[name='color-scheme'][content='light'])) .tool--theme {
+      .icon-sun,
+      .label-to-light {
+        display: revert;
+      }
+      .icon-moon,
+      .label-to-dark {
+        display: none;
+      }
+    }
+  }
+  :root:has(meta[name='color-scheme'][content='dark']) .tool--theme {
+    .icon-sun,
+    .label-to-light {
+      display: revert;
+    }
+    .icon-moon,
+    .label-to-dark {
+      display: none;
+    }
+  }
+  .progress {
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 3px;
+    overflow: hidden;
+  }
+
+  .progress__bar {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--signal));
+    transform-origin: 0 50%;
+    transform: scaleX(var(--progress, 0));
+  }
+
+  /* ----------------------------------------------------------------
+     Hero: always a night scene, whatever the page theme.
+     ---------------------------------------------------------------- */
+  .hero {
+    color-scheme: dark;
+    grid-column: full;
+    grid-row: hero;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-content: end;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    min-height: max(34rem, calc(100svh - var(--masthead-h)));
+    padding-block: var(--space-3xl) var(--space-2xl);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .hero__sky {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(1.5px 1.5px at 12% 18%, oklch(95% 0.02 90 / 0.9), transparent),
+      radial-gradient(1px 1px at 24% 8%, oklch(95% 0.02 90 / 0.7), transparent),
+      radial-gradient(1.2px 1.2px at 38% 26%, oklch(95% 0.02 90 / 0.8), transparent),
+      radial-gradient(1px 1px at 52% 12%, oklch(95% 0.02 90 / 0.6), transparent),
+      radial-gradient(1.6px 1.6px at 66% 6%, oklch(95% 0.02 90 / 0.9), transparent),
+      radial-gradient(1px 1px at 82% 22%, oklch(95% 0.02 90 / 0.7), transparent),
+      radial-gradient(1.3px 1.3px at 91% 9%, oklch(95% 0.02 90 / 0.8), transparent),
+      radial-gradient(1px 1px at 7% 36%, oklch(95% 0.02 90 / 0.5), transparent),
+      radial-gradient(1px 1px at 46% 40%, oklch(95% 0.02 90 / 0.45), transparent),
+      radial-gradient(60% 50% at 75% 30%, oklch(40% 0.08 250 / 0.55), transparent 70%),
+      linear-gradient(180deg, oklch(13% 0.03 262), oklch(19% 0.045 250) 62%, oklch(24% 0.05 238));
+  }
+
+  .hero__art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+
+    .rock {
+      fill: oklch(10% 0.02 260);
+    }
+    .tower {
+      fill: oklch(88% 0.015 84);
+    }
+    .band {
+      fill: var(--accent-day);
+    }
+    .gallery,
+    .cupola,
+    .mast {
+      fill: oklch(12% 0.02 260);
+      stroke: oklch(12% 0.02 260);
+      stroke-width: 2;
+    }
+    /* currentColor in gradient stops resolves on the gradient element itself. */
+    .hero__beam-gradient {
+      color: var(--signal);
+    }
+    .hero__beam-back {
+      opacity: 0.55;
+    }
+    .lantern {
+      fill: oklch(30% 0.05 80);
+    }
+    .lamp {
+      fill: var(--signal);
+      filter: drop-shadow(0 0 10px var(--signal));
+    }
+    .hero__sea path {
+      fill: none;
+      stroke: oklch(70% 0.06 230 / 0.25);
+      stroke-width: 1.2;
+    }
+  }
+
+  .hero__beam {
+    transform-box: view-box;
+    transform-origin: 596px 186px;
+    mix-blend-mode: screen;
+  }
+
+  /* Phones: a portrait hero would scale the art up behind the title, so
+     the scene shrinks into the top of the hero and the text sits below. */
+  @media (width < 48rem) {
+    .hero__art {
+      inset: 0 0 auto;
+      height: 46%;
+    }
+    .hero__sea {
+      display: none;
+    }
+  }
+
+  .hero__text {
+    grid-column: text;
+    position: relative;
+
+    @media (width >= 80rem) {
+      grid-column: toc-start / text-end;
+    }
+  }
+
+  .hero__kicker {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-stretch: 87.5%;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .hero__title {
+    margin-block-start: var(--space-xs);
+    font-size: var(--step-hero);
+    font-weight: 500;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    font-variation-settings: 'opsz' 96;
+    text-wrap: balance;
+    /* em, not ch: ch follows the "0" of whichever font is showing, so a
+       ch-based measure re-wraps when the web font swaps in. */
+    max-width: 7.1em;
+    text-shadow: 0 2px 30px oklch(10% 0.03 260 / 0.8);
+
+    em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--signal);
+    }
+  }
+
+  .hero__dek {
+    margin-block-start: var(--space-m);
+    max-width: 19.25em;
+    font-size: var(--step-1);
+    line-height: 1.4;
+    font-variation-settings: 'opsz' 36;
+    color: var(--ink-soft);
+    text-shadow: 0 1px 16px oklch(10% 0.03 260);
+  }
+
+  .hero__byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+    margin-block-start: var(--space-l);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-stretch: 87.5%;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ----------------------------------------------------------------
+     Table of contents: an in-flow sticky rail on wide screens, a
+     popover everywhere else. Same element, same links.
+     ---------------------------------------------------------------- */
+  .toc {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 0.5rem;
+    box-shadow: 0 1.25rem 3rem var(--shadow);
+    padding: var(--space-s) var(--space-m) var(--space-m);
+    width: min(22rem, calc(100vw - 2 * var(--gutter)));
+    max-height: calc(100svh - var(--masthead-h) - 2rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    /* Popover placement under the masthead. */
+    inset: calc(var(--masthead-h) + 0.5rem) var(--gutter) auto auto;
+    margin: 0;
+  }
+
+  .toc__title {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-weight: 500;
+    font-stretch: 87.5%;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding-block-end: var(--space-2xs);
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .toc__list {
+    list-style: none;
+    padding: 0;
+    margin-block-start: var(--space-2xs);
+    /* Native scroll-spy where supported (see enhance/toc.ts for the fallback). */
+    scroll-target-group: auto;
+
+    a {
+      display: grid;
+      grid-template-columns: 2.2em 1fr;
+      align-items: baseline;
+      padding-block: 0.4em;
+      font-size: var(--step--1);
+      line-height: 1.3;
+      text-decoration: none;
+      color: var(--ink-soft);
+      border-inline-start: 2px solid transparent;
+      padding-inline-start: 0.5em;
+      margin-inline-start: -0.5em;
+      transition:
+        color 0.2s,
+        border-color 0.2s;
+
+      &:hover {
+        color: var(--ink);
+      }
+    }
+
+    a:is(:target-current, .is-current) {
+      color: var(--ink);
+      font-weight: 600;
+      border-inline-start-color: var(--accent);
+    }
+  }
+
+  .toc__num {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  @media (width >= 80rem) {
+    .toc {
+      display: block;
+      position: sticky;
+      inset: auto;
+      inset-block-start: calc(var(--masthead-h) + var(--space-xl));
+      grid-column: toc;
+      grid-row: body;
+      align-self: start;
+      width: auto;
+      max-height: none;
+      overflow: visible;
+      margin-block-start: var(--space-2xl);
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: none;
+    }
+    .tool--toc {
+      display: none;
+    }
+  }
+
+  /* ----------------------------------------------------------------
+     Colophon
+     ---------------------------------------------------------------- */
+  .colophon {
+    border-block-start: 1px solid var(--rule);
+    background: var(--paper-2);
+    padding: var(--space-xl) var(--gutter);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+
+  .colophon__inner {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: 60rem;
+    margin-inline: auto;
+  }
+
+  .colophon__brand {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    color: var(--ink);
+  }
+}

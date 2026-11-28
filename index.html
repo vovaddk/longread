@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Runs before first paint: restore a stored colour-scheme override and flag JS.
+      document.documentElement.classList.replace('no-js', 'js');
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem('color-scheme') ?? 'light dark';
+      } catch {}
+    </script>
+    <title>The Light That Learned to Bend · The Slow Hour</title>
+    <meta
+      name="description"
+      content="How Augustin Fresnel’s rings of glass turned a lighthouse flame into a beam, how ships learned to read each light’s rhythm, and how far a light can really reach. An interactive long read."
+    />
+    <meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1424" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="The Light That Learned to Bend" />
+    <meta
+      property="og:description"
+      content="Rings of glass, rhythms of light and the curve of the Earth: how lighthouses throw a beam to the horizon."
+    />
+    <meta property="og:image" content="./og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.ts"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "The Light That Learned to Bend",
+        "description": "How the Fresnel lens turned a lighthouse flame into a beam, and how ships learned to read lights at night.",
+        "inLanguage": "en-GB",
+        "about": ["Fresnel lens", "Lighthouse", "Light characteristic"],
+        "isAccessibleForFree": true
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#article-body">Skip to the article</a>
+
+    <header class="masthead">
+      <a class="masthead__brand" href="#top" aria-label="The Slow Hour, back to the top">
+        <span class="masthead__the">The</span> Slow Hour
+      </a>
+      <span class="masthead__demo">Portfolio demo</span>
+      <p class="masthead__section" aria-hidden="true" data-current-section></p>
+      <div class="masthead__tools">
+        <button class="tool tool--toc" type="button" popovertarget="toc">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h9" /></svg>
+          Contents
+        </button>
+        <button class="tool tool--theme js-only" type="button" data-theme-toggle>
+          <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <circle cx="10" cy="10" r="3.4" />
+            <path
+              d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"
+            />
+          </svg>
+          <span class="visually-hidden label-to-dark">Switch to dark theme</span>
+          <span class="visually-hidden label-to-light">Switch to light theme</span>
+        </button>
+      </div>
+      <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+    </header>
+
+    <main class="page" id="top">
+      <article class="article">
+        <header class="hero">
+          <div class="hero__sky" aria-hidden="true"></div>
+          <svg class="hero__art" viewBox="0 0 800 600" aria-hidden="true" focusable="false" preserveAspectRatio="xMaxYMax slice">
+            <defs>
+              <linearGradient id="beam-fade" x1="0" x2="1" class="hero__beam-gradient">
+                <stop offset="0" stop-color="currentColor" stop-opacity="0.75" />
+                <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <g class="hero__beam">
+              <polygon points="596,178 1500,96 1500,262" fill="url(#beam-fade)" />
+              <polygon points="596,178 -300,92 -300,262" fill="url(#beam-fade)" class="hero__beam-back" />
+            </g>
+            <g class="hero__tower">
+              <path class="rock" d="M380 600 L430 492 L486 470 L560 462 L640 470 L700 486 L760 520 L800 600 Z" />
+              <path class="tower" d="M566 462 L578 214 L614 214 L626 462 Z" />
+              <path class="band" d="M572 352 L620 352 L622 392 L570 392 Z M575 272 L617 272 L619 308 L573 308 Z" />
+              <rect class="gallery" x="568" y="206" width="56" height="8" />
+              <rect class="lantern" x="580" y="168" width="32" height="38" rx="2" />
+              <circle class="lamp" cx="596" cy="186" r="9" />
+              <path class="cupola" d="M576 168 Q596 140 616 168 Z" />
+              <line class="mast" x1="596" y1="142" x2="596" y2="128" />
+            </g>
+            <g class="hero__sea">
+              <path d="M0 540 Q100 532 200 540 T400 540 T600 540 T800 540" />
+              <path d="M0 566 Q100 558 200 566 T400 566 T600 566 T800 566" />
+              <path d="M0 590 Q100 582 200 590 T400 590 T600 590 T800 590" />
+            </g>
+          </svg>
+          <div class="hero__text">
+            <p class="hero__kicker">Optics <span aria-hidden="true">·</span> Maritime history</p>
+            <h1 class="hero__title">The Light That Learned to <em>Bend</em></h1>
+            <p class="hero__dek">
+              For two thousand years a lighthouse was a fire that wasted most of its light. Then a French road engineer
+              cut a lens into rings, and the sea at night acquired a language.
+            </p>
+            <p class="hero__byline">
+              <span>The Slow Hour features desk</span>
+              <span aria-hidden="true">·</span>
+              <span>About 13 minutes</span>
+            </p>
+          </div>
+        </header>
+
+        <nav class="toc" id="toc" popover aria-labelledby="toc-title">
+          <h2 class="toc__title" id="toc-title">Contents</h2>
+          <ol class="toc__list">
+            <li><a href="#s-fire"><span class="toc__num">I</span> A fire that faces every way</a></li>
+            <li><a href="#s-mirrors"><span class="toc__num">II</span> Mirrors, and their limits</a></li>
+            <li><a href="#s-fresnel"><span class="toc__num">III</span> The engineer who rethought the lens</a></li>
+            <li><a href="#s-anatomy"><span class="toc__num">IV</span> Anatomy of a beam</a></li>
+            <li><a href="#s-orders"><span class="toc__num">V</span> The orders of light</a></li>
+            <li><a href="#s-character"><span class="toc__num">VI</span> Signatures in the dark</a></li>
+            <li><a href="#s-range"><span class="toc__num">VII</span> How far a light can reach</a></li>
+            <li><a href="#s-holdout"><span class="toc__num">VIII</span> The long American holdout</a></li>
+            <li><a href="#s-keepers"><span class="toc__num">IX</span> Oil, clockwork and keepers</a></li>
+            <li><a href="#s-after"><span class="toc__num">X</span> After the keepers</a></li>
+            <li><a href="#s-sources"><span class="toc__num">§</span> Sources</a></li>
+          </ol>
+        </nav>
+
+        <div class="article__body" id="article-body" tabindex="-1">
+          <section class="section" id="s-fire" aria-labelledby="h-fire" tabindex="-1">
+            <h2 id="h-fire"><span class="section__num" aria-hidden="true">I</span> A fire that faces every way</h2>
+            <p class="has-dropcap">
+              For most of history, a lighthouse was a fire on a high place. The Pharos of Alexandria, finished in the
+              reign of Ptolemy II around 280 BCE, was probably more than a hundred metres tall, and for centuries it
+              stood among the tallest structures people had ever built. Earthquakes damaged it again and again in the
+              Middle Ages, and by the late fifteenth century its stones had gone into the fort of Qaitbay that now
+              occupies its site.<button type="button" class="note-ref" popovertarget="sn-1" aria-label="Note 1">1</button><span class="sidenote" id="sn-1" popover role="note"><span class="sidenote__num" aria-hidden="true">1</span> The tower left its name behind: a lighthouse is a <i lang="fr">phare</i> in French and a <i lang="it">faro</i> in Italian and Spanish.</span>
+            </p>
+            <p>
+              Whatever burned at its top, and accounts disagree on how, or whether, that light was ever focused, the
+              Pharos faced the same stubborn problem as every coal brazier and candle lantern that followed it for the
+              next two thousand years. A flame does not aim. It sends light out evenly in every direction: up into the
+              sky, down onto the keeper’s floor, back towards the land. A sailor on the horizon can only use the sliver
+              of that light that happens to leave the tower almost level. Everything else is wasted, and the more fuel
+              you burn to brighten the useful sliver, the more you waste.
+            </p>
+            <p>
+              That was tolerable while ships hugged familiar coasts by daylight. It stopped being tolerable as trade
+              grew in the eighteenth century and losses on dangerous coasts mounted. The question that lighthouse
+              builders spent the next hundred years answering sounds simple. How do you take the light that a flame
+              throws everywhere and send it only where it is needed: out to sea, close to the horizon?
+            </p>
+          </section>
+
+          <section class="section" id="s-mirrors" aria-labelledby="h-mirrors" tabindex="-1">
+            <h2 id="h-mirrors"><span class="section__num" aria-hidden="true">II</span> Mirrors, and their limits</h2>
+            <p>
+              The first serious answer was the mirror. By the late eighteenth century, lighthouses in Britain and
+              France were being fitted with polished metal reflectors shaped as paraboloids, the same curve as a car
+              headlamp. Put a small flame at the focus of a parabola and the rays that strike the mirror leave it
+              parallel, as a beam.<button type="button" class="note-ref" popovertarget="sn-2" aria-label="Note 2">2</button><span class="sidenote" id="sn-2" popover role="note"><span class="sidenote__num" aria-hidden="true">2</span> The parabola is the curve that sends every ray from its focus out in one direction. A satellite dish uses the same property in reverse, gathering parallel signals into its focus.</span>
+            </p>
+            <p>
+              The flame improved too. In the 1780s the Swiss physicist Aimé Argand designed an oil lamp with a hollow,
+              tubular wick and a glass chimney that drew air up through the middle of the flame. It burned far brighter
+              and cleaner than a solid wick, and for decades an Argand lamp at the focus of a silvered reflector was the
+              best light a lighthouse could have. Large lights carried a dozen or more of these lamp-and-mirror pairs,
+              mounted on a frame and sometimes turned by clockwork so that their beams swept across the water.
+            </p>
+            <p>
+              Reflectors had real problems. A mirror only catches the light that falls on it: rays leaving the front
+              of the flame escape unfocused. Every reflection loses some light, and the silvering tarnished under smoke
+              and had to be polished daily, polishing that slowly wore away both the coating and the curve. Every lamp
+              in the array burned its own oil, and the bills were enormous.
+            </p>
+            <p>
+              The alternative was a lens, which bends light instead of bouncing it. But a lens large enough to gather
+              the light of a lighthouse lamp, ground from a single piece of glass, would be absurdly thick: heavy, prone
+              to cracking in the heat of the flame, and so deep that the glass itself would swallow much of the light
+              passing through it. The glassworks of the day could not cast such a block clear and free of bubbles in
+              any case.
+            </p>
+          </section>
+
+          <section class="section" id="s-fresnel" aria-labelledby="h-fresnel" tabindex="-1">
+            <h2 id="h-fresnel">
+              <span class="section__num" aria-hidden="true">III</span> The engineer who rethought the lens
+            </h2>
+            <p>
+              Augustin-Jean Fresnel was not a lighthouse man. Born in Normandy in 1788, he trained as a civil engineer
+              and spent his early career building roads for the French state’s Corps des Ponts et Chaussées. In his
+              spare hours he worked on optics, and in particular on the then unfashionable idea that light travels as a
+              wave rather than as a stream of particles.
+            </p>
+            <p>
+              His theory of diffraction, entered for a prize of the French Academy of Sciences in 1818, won it, but
+              only after one of the judges, Siméon Denis Poisson, pointed out what seemed an absurd consequence. If
+              Fresnel were right, a bright spot should appear at the very centre of the shadow cast by a round
+              obstacle. Another judge, François Arago, did the experiment and found the
+              spot.<button type="button" class="note-ref" popovertarget="sn-3" aria-label="Note 3">3</button><span class="sidenote" id="sn-3" popover role="note"><span class="sidenote__num" aria-hidden="true">3</span> It is still known as the spot of Arago, or Poisson’s spot: named, a little unfairly, after the man who thought it disproved the theory.</span>
+            </p>
+            <p>
+              In 1819 Fresnel was appointed to the Commission des Phares, France’s lighthouse commission, on which Arago
+              also sat. The commission wanted a better light, and Fresnel saw that most of a thick lens does no work.
+              What bends light is the curved surface; the glass behind it only carries light from one face to the
+              other. So he cut the lens into concentric rings, each keeping its own slice of the original curve but
+              losing almost all of the thickness behind it. Collapsed towards a flat plate, the rings throw nearly the
+              same beam as the solid lens from a fraction of the
+              glass.<button type="button" class="note-ref" popovertarget="sn-4" aria-label="Note 4">4</button><span class="sidenote" id="sn-4" popover role="note"><span class="sidenote__num" aria-hidden="true">4</span> Fresnel was not the first to imagine a stepped lens. The naturalist Buffon had proposed grinding one from a single block, and the Marquis de Condorcet suggested building one from separate sections. Fresnel reached the idea independently and worked out the optics that made it practical.</span>
+            </p>
+            <aside class="pullquote" aria-hidden="true">
+              <p>What bends light is the curved surface; the glass behind it only carries light from one face to the other.</p>
+            </aside>
+            <p>
+              Fresnel presented his system to the Academy in the summer of 1822. In July 1823 the first of his lenses
+              was lit in the Cordouan lighthouse, which stands on a reef at the mouth of the Gironde estuary. He spent
+              the few years left to him refining the system while ill with tuberculosis, and died in 1827, aged 39.
+            </p>
+          </section>
+
+          <section class="section scrolly" id="s-anatomy" aria-labelledby="h-anatomy" tabindex="-1">
+            <h2 id="h-anatomy"><span class="section__num" aria-hidden="true">IV</span> Anatomy of a beam</h2>
+            <p class="scrolly__intro">
+              Fresnel’s idea is easiest to see in cross-section. Follow the light from a flame through six steps, from
+              a bare fire to a turning lens.
+            </p>
+            <div class="scrolly__stage" data-scene="5">
+              <figure class="scrolly__figure" aria-labelledby="lens-fig-cap">
+                <div class="scrolly__sticky">
+                  <!-- figure:lens -->
+                  <figcaption id="lens-fig-cap">
+                    <span class="chart__kicker">Figure 1</span> How a lens panel gathers a flame’s light. Schematic,
+                    not to scale.
+                  </figcaption>
+                </div>
+              </figure>
+              <ol class="scrolly__steps">
+                <li class="step" data-step="1">
+                  <div class="step__card">
+                    <p class="step__label">Step 1 · A bare flame</p>
+                    <p>
+                      Light leaves a flame in every direction. Only the narrow band travelling close to horizontal will
+                      ever reach a ship; the rest lights the sky, the sea at the foot of the tower and the land behind.
+                    </p>
+                  </div>
+                </li>
+                <li class="step" data-step="2">
+                  <div class="step__card">
+                    <p class="step__label">Step 2 · A mirror behind</p>
+                    <p>
+                      A parabolic mirror behind the flame turns the light that strikes it into a parallel beam. Light
+                      leaving the front of the flame still spreads, and each reflection costs some brightness.
+                    </p>
+                  </div>
+                </li>
+                <li class="step" data-step="3">
+                  <div class="step__card">
+                    <p class="step__label">Step 3 · A lens in front</p>
+                    <p>
+                      A lens bends the forward light into a beam instead. As a single block of glass it would be thick,
+                      heavy and liable to crack in the heat, and the glass would absorb part of the light it was meant to
+                      carry.
+                    </p>
+                  </div>
+                </li>
+                <li class="step" data-step="4">
+                  <div class="step__card">
+                    <p class="step__label">Step 4 · Fresnel’s rings</p>
+                    <p>
+                      Only the surface bends light. Cut the lens into rings, keep each ring’s slice of the curve and
+                      discard the glass behind it. The beam is nearly the same; the lens is a fraction of the weight.
+                    </p>
+                  </div>
+                </li>
+                <li class="step" data-step="5">
+                  <div class="step__card">
+                    <p class="step__label">Step 5 · Prisms for the steep rays</p>
+                    <p>
+                      Rays that leave the flame too steeply miss the central rings altogether. Prisms set above and below
+                      catch them and turn them towards the horizon by total internal reflection: the glass behaves as a
+                      perfect mirror that never needs polishing.
+                    </p>
+                  </div>
+                </li>
+                <li class="step" data-step="6">
+                  <div class="step__card">
+                    <p class="step__label">Step 6 · Turn it</p>
+                    <p>
+                      Arrange several such panels around the flame and rotate the whole assembly. Each panel throws its
+                      own beam, and a ship sees a flash every time one sweeps past. The pattern of those flashes becomes
+                      the lighthouse’s name.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="section" id="s-orders" aria-labelledby="h-orders" tabindex="-1">
+            <h2 id="h-orders"><span class="section__num" aria-hidden="true">V</span> The orders of light</h2>
+            <p>
+              Fresnel’s lenses were made in standard sizes, called orders and classed by focal length: the distance
+              from the flame to the glass. The largest in common use, the first order, had a focal length of 920
+              millimetres, so its rings encircled the lamp at a distance of nearly a metre and the whole assembly stood
+              taller than a person. The smallest, the sixth order, had a focal length of 150 millimetres and would fit
+              on a desk.
+            </p>
+            <p>
+              Size decided how much of the flame a lens could gather, and so what work a lighthouse could do. First-order
+              lenses went into major coastal lights, where a ship’s first sight of land at night might depend on them.
+              Harbour mouths, rivers and breakwaters made do with the fourth, fifth and sixth orders. Late in the
+              century, as lamps grew more powerful, makers went beyond the first order with two outsized classes, the
+              mesoradial and the hyperradiant.
+            </p>
+            <!-- figure:orders -->
+            <p>
+              Each lens was hand-ground and hand-assembled from dozens of separate prisms set in a brass frame. A small
+              number of firms built most of the world’s supply, among them Henry-Lepaute, Sautter and Barbier &amp;
+              Fenestre in Paris and Chance Brothers at Smethwick, near Birmingham. Many of their lenses are still
+              recognisable today by the maker’s plate riveted to the frame.
+            </p>
+          </section>
+
+          <section class="section" id="s-character" aria-labelledby="h-character" tabindex="-1">
+            <h2 id="h-character"><span class="section__num" aria-hidden="true">VI</span> Signatures in the dark</h2>
+            <p>
+              A coast lit by identical lights would be almost as dangerous as one with none: a navigator who mistakes
+              one headland for the next can steer confidently onto rocks. So every light is given a character, a rhythm
+              of light and darkness, sometimes with a colour, that no nearby light shares.
+            </p>
+            <aside class="pullquote pullquote--margin" aria-hidden="true">
+              <p>A coast lit by identical lights would be almost as dangerous as one with none.</p>
+            </aside>
+            <p>
+              Rotating lenses made flashing lights possible, and the arrangement of the panels set the rhythm. Panels
+              spaced evenly give single flashes at a steady interval; panels grouped together give groups of flashes.
+              Fixed lights could be given a character too, with mechanical screens that eclipsed them on a schedule.
+            </p>
+            <p>
+              Today the rhythms follow conventions agreed through IALA, the International Association of Marine Aids to
+              Navigation and Lighthouse Authorities, and are written in a compact notation printed on charts and in
+              official light lists. A flashing light, <span class="code">Fl</span>, shows less light than darkness,
+              and repeats no faster than about thirty times a minute. An occulting light, <span class="code">Oc</span>,
+              is the reverse: mostly on, with brief eclipses. An isophase light, <span class="code">Iso</span>, has
+              equal periods of light and dark. Quick lights, <span class="code">Q</span>, flash rapidly, usually fifty
+              or sixty times a minute, and a long flash, <span class="code">LFl</span>, lasts at least two seconds.
+            </p>
+            <!-- figure:rhythm -->
+            <p>
+              A full chart label packs in more. <span class="code">Fl(3) W 15s 25m 18M</span> reads as a group of three
+              white flashes repeated every fifteen seconds, from a light 25 metres above the water, with a nominal range
+              of eighteen nautical
+              miles.<button type="button" class="note-ref" popovertarget="sn-5" aria-label="Note 5">5</button><span class="sidenote" id="sn-5" popover role="note"><span class="sidenote__num" aria-hidden="true">5</span> Charted heights are measured from a high-water datum, so at most states of the tide the light stands a little higher than the chart says.</span>
+              Coloured sectors add one more layer. Many lights show white over safe water and red or green over a
+              hazard, so a ship that sees the colour change knows at once that it has strayed.
+            </p>
+          </section>
+
+          <section class="section" id="s-range" aria-labelledby="h-range" tabindex="-1">
+            <h2 id="h-range"><span class="section__num" aria-hidden="true">VII</span> How far a light can reach</h2>
+            <p>
+              Two separate limits decide whether a ship can see a light. The first is brightness. A light’s luminous
+              range is how far it can be seen given its intensity and the clarity of the air that night. To make lights
+              comparable, charts give a nominal range: the luminous range in air with a meteorological visibility of ten
+              nautical miles. Haze or rain cuts the real figure; an unusually clear night stretches
+              it.<button type="button" class="note-ref" popovertarget="sn-6" aria-label="Note 6">6</button><span class="sidenote" id="sn-6" popover role="note"><span class="sidenote__num" aria-hidden="true">6</span> A nautical mile is 1,852 metres by international agreement. It began as one minute of arc of latitude, which is why it suits navigation on a chart.</span>
+            </p>
+            <p>
+              The second limit is the Earth itself. Because the sea curves away, a light eventually sinks below the
+              horizon however bright it is. This geographic range depends only on how high the light stands and how
+              high the watcher’s eye is. Nautical tables put the distance to the horizon, in nautical miles, at about
+              2.08 times the square root of the height in metres. Without an atmosphere the figure would be nearer 1.93;
+              refraction bends light slightly around the curve and stretches it. Add the watcher’s horizon to the
+              light’s and you have the distance at which the light first appears.
+            </p>
+            <!-- figure:range -->
+            <p>
+              That is why lighthouses are tall, and why so many stand on cliffs. To a watcher whose eye is five metres
+              above the sea, a light nine metres up sinks below the horizon at about eleven nautical miles; one at a
+              hundred metres stays in view to about twenty-five. Doubling the height does not double the range, because
+              of the square root, so each extra metre of tower buys a little less. Navigators turned the effect into a
+              tool: the moment a known light rises over the horizon, or dips below it, tells them how far off it is.
+            </p>
+          </section>
+
+          <section class="section" id="s-holdout" aria-labelledby="h-holdout" tabindex="-1">
+            <h2 id="h-holdout"><span class="section__num" aria-hidden="true">VIII</span> The long American holdout</h2>
+            <p>
+              France fitted Fresnel lenses along its coast within a couple of decades, and Britain followed. The United
+              States held out. From 1820 the country’s lighthouses were run by Stephen Pleasonton, the Treasury’s
+              Fifth Auditor, an accountant known above all for his thrift. Pleasonton relied on a contractor, Winslow
+              Lewis, whose system of lamps and reflectors was cheap to buy, and he resisted the far more expensive French
+              lenses even as captains complained that American lights were dim and unreliable.
+            </p>
+            <p>
+              An investigation in 1851 documented the poor state of the lights, and in 1852 Congress replaced
+              Pleasonton’s office with a Lighthouse Board of engineers, naval officers and scientists. The Board made
+              the Fresnel lens its standard. By the outbreak of the Civil War nearly every American lighthouse had one,
+              and the lenses paid for themselves in oil as well as in light: a single lamp behind a lens did the work
+              of many lamps behind mirrors.
+            </p>
+          </section>
+
+          <section class="section" id="s-keepers" aria-labelledby="h-keepers" tabindex="-1">
+            <h2 id="h-keepers"><span class="section__num" aria-hidden="true">IX</span> Oil, clockwork and keepers</h2>
+            <p>
+              The lens solved the optics; somebody still had to keep the flame. Lighthouse lamps burned whatever was
+              cheapest and cleanest at the time: whale oil, then colza oil pressed from rapeseed, lard oil and, from the
+              later nineteenth century, kerosene. Around the turn of the twentieth century, lamps that vaporised
+              paraffin under pressure and burned it in an incandescent mantle drew far more light from the same fuel.
+            </p>
+            <p>
+              The keeper trimmed wicks, cleaned soot from the prisms and, in a rotating light, wound the clockwork. A
+              weight on a cable, sinking slowly down the tower, turned the lens, and every few hours it had to be wound
+              back up. From the 1890s the largest lenses floated on a bath of mercury, which let an apparatus weighing
+              well over a tonne turn smoothly at a touch, and fast enough that its flashes could be short and bright.
+            </p>
+            <p>
+              The keepers’ work began to disappear with a Swedish invention. Gustaf Dalén’s sun valve used the warmth of
+              daylight to shut off an acetylene light at dawn and turn it on again at dusk, so that small lights and
+              buoys could run unattended for months. His regulators for unattended lights won him the Nobel Prize in
+              Physics in 1912. Electric lamps, automatic lamp changers and remote monitoring followed, and through the
+              twentieth century keepers were withdrawn station by station. In Britain, Trinity House automated its last
+              staffed lighthouse, North Foreland in Kent, in 1998.
+            </p>
+          </section>
+
+          <section class="section" id="s-after" aria-labelledby="h-after" tabindex="-1">
+            <h2 id="h-after"><span class="section__num" aria-hidden="true">X</span> After the keepers</h2>
+            <p>
+              Satellite navigation has taken over much of the lighthouse’s old work, but not all of it. A light is an
+              independent check that needs no receiver, no power aboard and no signal from space, and lighthouse
+              authorities still maintain thousands of them. Most now shine with LEDs that draw a fraction of the power
+              of the lamps they replaced. Many of the great lenses have been taken down and moved to museums, where
+              visitors can stand beside the glass that once surrounded a flame.
+            </p>
+            <p>
+              Some never left. Cordouan, where the first Fresnel lens was lit, still guides ships into the Gironde, and
+              in 2021 it was inscribed on UNESCO’s World Heritage
+              List.<button type="button" class="note-ref" popovertarget="sn-7" aria-label="Note 7">7</button><span class="sidenote" id="sn-7" popover role="note"><span class="sidenote__num" aria-hidden="true">7</span> The lens in Cordouan today is not Fresnel’s original, which was replaced in the mid-nineteenth century. Unusually for a French lighthouse, Cordouan still has keepers.</span>
+              The principle at its top has not changed in two centuries: take the light a source throws everywhere, keep
+              the part that matters, and send it to the horizon.
+            </p>
+            <p class="end-mark" aria-hidden="true">◆</p>
+          </section>
+
+          <section class="section sources" id="s-sources" aria-labelledby="h-sources" tabindex="-1">
+            <h2 id="h-sources"><span class="section__num" aria-hidden="true">§</span> Sources</h2>
+            <p class="sources__intro">
+              Facts in this piece were checked against the following. Figures 3 and 4 use definitions from the IALA and
+              nautical-table conventions cited; their example timings and eye heights are illustrative.
+            </p>
+            <ol class="sources__list">
+              <li>
+                Theresa Levitt, <cite>A Short Bright Flash: Augustin Fresnel and the Birth of the Modern Lighthouse</cite>.
+                New York: W. W. Norton, 2013. Fresnel’s career, the Commission des Phares, Cordouan, the American
+                holdout.
+              </li>
+              <li>
+                Ministère de la Culture, <cite>Cordouan’s first lens</cite>.
+                <a href="https://cordouan.culture.gouv.fr/en/cordouans-first-lens">cordouan.culture.gouv.fr</a>. The
+                1823 installation and the later replacement lens.
+              </li>
+              <li>
+                UNESCO World Heritage Centre, <cite>Cordouan Lighthouse</cite> (inscribed 2021).
+                <a href="https://whc.unesco.org/en/list/1625/">whc.unesco.org/en/list/1625</a>.
+              </li>
+              <li>
+                IALA, <cite>Recommendation R0110 (E-110): Rhythmic Characters of Lights on Aids to Navigation</cite>.
+                <a href="https://www.iala.int/">iala.int</a>. Definitions of flashing, occulting, isophase, quick and
+                long-flash lights.
+              </li>
+              <li>
+                IALA, <cite>Recommendation R0202 (E-200-2): Marine Signal Lights, Calculation, Definition and Notation
+                of Luminous Range</cite>. Luminous and nominal range.
+              </li>
+              <li>
+                National Geospatial-Intelligence Agency, <cite>The American Practical Navigator</cite> (Bowditch),
+                Pub. No. 9. Distance to the horizon and the rising and dipping of lights.
+              </li>
+              <li>
+                UK Hydrographic Office, <cite>NP5011: Symbols and Abbreviations used on Admiralty Charts</cite>. Light
+                notation and charted heights.
+              </li>
+              <li>
+                United States Lighthouse Society, articles on Fresnel lens orders and the U.S. Lighthouse Board.
+                <a href="https://uslhs.org/">uslhs.org</a>.
+              </li>
+              <li>
+                Wikipedia contributors, <cite>Fresnel lens</cite>, section “Lighthouse lens sizes”. Focal lengths of
+                the lens orders, cross-checked against the sources above.
+                <a href="https://en.wikipedia.org/wiki/Fresnel_lens">en.wikipedia.org/wiki/Fresnel_lens</a>.
+              </li>
+              <li>
+                The Nobel Prize, <cite>The Nobel Prize in Physics 1912: Nils Gustaf Dalén</cite>.
+                <a href="https://www.nobelprize.org/prizes/physics/1912/summary/">nobelprize.org</a>.
+              </li>
+              <li>
+                Trinity House, <cite>North Foreland Lighthouse</cite>.
+                <a href="https://www.trinityhouse.co.uk/lighthouses-and-lightvessels/north-foreland-lighthouse"
+                  >trinityhouse.co.uk</a
+                >. Automation in 1998.
+              </li>
+            </ol>
+          </section>
+        </div>
+      </article>
+    </main>
+
+    <footer class="colophon">
+      <div class="colophon__inner">
+        <p class="colophon__brand"><span class="masthead__the">The</span> Slow Hour</p>
+        <p>
+          <strong>Portfolio demo.</strong> <cite>The Slow Hour</cite> is a fictional publication. The article and
+          diagrams are original; facts are sourced above. Built with HTML, modern CSS and a little TypeScript.
+        </p>
+        <p>
+          Set in Bodoni Moda, Newsreader and Martian Mono, all under the SIL Open Font License.
+          <a href="https://github.com/vovaddk/longread">Source on GitHub</a>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

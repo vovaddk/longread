@@ -1,0 +1,173 @@
+/* ------------------------------------------------------------------
+   Print: one readable column on paper. Chrome and controls go; the
+   sidenotes print as indented notes where they occur; every figure keeps
+   its data table; links show their address.
+   ------------------------------------------------------------------ */
+@layer print {
+  @media print {
+    @page {
+      size: A4;
+      margin: 18mm 20mm 20mm;
+    }
+
+    :root {
+      color-scheme: light;
+      font-size: 10.5pt;
+    }
+
+    body {
+      background: white;
+      color: black;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    body::before,
+    .skip-link,
+    .masthead,
+    .toc,
+    .note-ref,
+    .chips,
+    .range-control,
+    .rhythm-stage,
+    .readouts,
+    .hero__art,
+    .hero__sky,
+    .chart__data summary,
+    .pullquote {
+      display: none !important;
+    }
+
+    .page,
+    .article,
+    .article__body,
+    .section,
+    .scrolly__stage {
+      display: block;
+    }
+
+    .hero {
+      display: block;
+      min-height: 0;
+      padding: 0 0 6mm;
+      color-scheme: light;
+      background: none;
+      color: black;
+      border-block-end: 0.5pt solid black;
+    }
+    .hero__title {
+      max-width: none;
+      font-size: 30pt;
+      text-shadow: none;
+      color: black;
+    }
+    .hero__title em,
+    .hero__kicker {
+      color: black;
+    }
+    .hero__dek {
+      text-shadow: none;
+      color: #333;
+      font-size: 13pt;
+    }
+
+    .section {
+      padding-block-start: 8mm;
+    }
+    .section h2 {
+      font-size: 17pt;
+      break-after: avoid;
+    }
+    p {
+      orphans: 3;
+      widows: 3;
+    }
+
+    /* Sidenotes print inline as notes, wherever the reader is. */
+    .sidenote,
+    .sidenote:popover-open {
+      display: block !important;
+      position: static !important;
+      float: none !important;
+      width: auto !important;
+      margin: 2mm 0 2mm 6mm !important;
+      padding: 0 0 0 3mm !important;
+      border: 0 !important;
+      border-inline-start: 0.5pt solid #777 !important;
+      box-shadow: none !important;
+      background: none !important;
+      color: #333 !important;
+      font-size: 9pt;
+    }
+
+    .chart,
+    .scrolly__figure,
+    table {
+      break-inside: avoid;
+    }
+    .chart {
+      border-color: black;
+    }
+    .chart__data[open],
+    .chart__data {
+      display: block;
+    }
+    .chart__data::details-content {
+      block-size: auto;
+      content-visibility: visible;
+    }
+
+    /* The scrollytelling prints as its final diagram plus the steps. */
+    .lens-svg {
+      max-height: 90mm;
+    }
+    .lens-svg .scene {
+      opacity: 0 !important;
+      animation: none !important;
+    }
+    .lens-svg .scene[data-scene='5'] {
+      opacity: 1 !important;
+    }
+    .scrolly__sticky {
+      position: static !important;
+      height: auto !important;
+      display: block !important;
+    }
+    .scrolly__steps {
+      display: block !important;
+    }
+    .step {
+      min-height: 0 !important;
+      padding: 0 !important;
+      display: block !important;
+    }
+    .step__card {
+      max-width: none !important;
+      padding: 1mm 0 !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      background: none !important;
+      backdrop-filter: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    a[href^='http']::after {
+      content: ' (' attr(href) ')';
+      font-family: var(--font-mono);
+      font-size: 0.75em;
+      word-break: break-all;
+    }
+
+    .colophon {
+      background: none;
+      border-block-start: 0.5pt solid black;
+      padding: 6mm 0 0;
+    }
+  }
+}

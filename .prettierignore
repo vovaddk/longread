@@ -1,0 +1,12 @@
+dist
+node_modules
+package-lock.json
+test-results
+playwright-report
+lighthouse-report
+docs/screenshots
+public
+# Hand-set editorial markup: whitespace between inline note buttons and text is significant.
+index.html
+.impeccable
+.claude

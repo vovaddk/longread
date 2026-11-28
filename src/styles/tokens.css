@@ -1,0 +1,141 @@
+/* ------------------------------------------------------------------
+   Fonts. Latin subsets only, self-hosted. The "fallback" faces are
+   local fonts resized to the web fonts' metrics so the swap does not
+   move text (no layout shift).
+   ------------------------------------------------------------------ */
+@font-face {
+  font-family: 'Newsreader';
+  src: url('../assets/fonts/newsreader-latin-opsz-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('../assets/fonts/newsreader-latin-wght-italic.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('../assets/fonts/bodoni-moda-latin-opsz-normal.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('../assets/fonts/bodoni-moda-latin-opsz-italic.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Martian Mono';
+  src: url('../assets/fonts/martian-mono-latin-standard-normal.woff2') format('woff2');
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-style: normal;
+  font-display: swap;
+}
+/* size-adjust values come from scripts/measure-fonts.mjs, measured on the
+   text above the fold (hero, masthead): that is where a swap would count
+   as layout shift. Line heights are unitless, so only widths matter. */
+@font-face {
+  font-family: 'Newsreader fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 93.3%;
+}
+@font-face {
+  font-family: 'Bodoni fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 103.5%;
+}
+@font-face {
+  font-family: 'Bodoni fallback';
+  src: local('Georgia Italic'), local('Georgia');
+  font-style: italic;
+  size-adjust: 97.2%;
+}
+@font-face {
+  font-family: 'Martian fallback';
+  src: local('Consolas'), local('Menlo'), local('Courier New');
+  size-adjust: 119.3%;
+}
+
+@layer tokens {
+  :root {
+    /* Base colour-scheme follows the system; the toggle maps a <meta> override
+       back to the property (see base.css). */
+    color-scheme: light dark;
+
+    --font-display: 'Bodoni Moda', 'Bodoni fallback', 'Didot', Georgia, serif;
+    --font-body: 'Newsreader', 'Newsreader fallback', Georgia, 'Times New Roman', serif;
+    --font-mono: 'Martian Mono', 'Martian fallback', ui-monospace, monospace;
+
+    /* Raw palette, OKLCH. Paper and ink for day; night sea and lamp glow for dark. */
+    --paper-day: oklch(96.4% 0.014 84);
+    --paper-day-2: oklch(92.6% 0.02 82);
+    --ink-day: oklch(21% 0.035 258);
+    --ink-day-soft: oklch(40% 0.03 258);
+    --rule-day: oklch(80% 0.025 80);
+    --accent-day: oklch(50% 0.17 32);
+    --signal-day: oklch(72% 0.16 70);
+    --sea-day: oklch(42% 0.07 238);
+
+    --paper-night: oklch(17.5% 0.03 258);
+    --paper-night-2: oklch(22% 0.035 258);
+    --ink-night: oklch(92% 0.018 84);
+    --ink-night-soft: oklch(77% 0.02 84);
+    --rule-night: oklch(36% 0.03 258);
+    --accent-night: oklch(78% 0.13 62);
+    --signal-night: oklch(86% 0.15 85);
+    --sea-night: oklch(70% 0.08 232);
+
+    /* Semantic tokens adapt with light-dark(). */
+    --paper: light-dark(var(--paper-day), var(--paper-night));
+    --paper-2: light-dark(var(--paper-day-2), var(--paper-night-2));
+    --ink: light-dark(var(--ink-day), var(--ink-night));
+    --ink-soft: light-dark(var(--ink-day-soft), var(--ink-night-soft));
+    --rule: light-dark(var(--rule-day), var(--rule-night));
+    --accent: light-dark(var(--accent-day), var(--accent-night));
+    --signal: light-dark(var(--signal-day), var(--signal-night));
+    --sea: light-dark(var(--sea-day), var(--sea-night));
+    --glass: light-dark(oklch(70% 0.06 210 / 0.35), oklch(75% 0.07 210 / 0.28));
+    --glass-edge: light-dark(oklch(45% 0.07 220), oklch(82% 0.06 210));
+    --shadow: light-dark(oklch(30% 0.04 258 / 0.14), oklch(5% 0.02 258 / 0.55));
+
+    /* Fluid type scale: rem + vw so it scales with the viewport and with
+       the user's text-size setting. Minor-third at 360px, perfect fourth at 1440px. */
+    --step--2: clamp(0.72rem, 0.7rem + 0.1vw, 0.8rem);
+    --step--1: clamp(0.84rem, 0.8rem + 0.18vw, 0.95rem);
+    --step-0: clamp(1.06rem, 0.99rem + 0.33vw, 1.27rem);
+    --step-1: clamp(1.27rem, 1.15rem + 0.55vw, 1.69rem);
+    --step-2: clamp(1.53rem, 1.33rem + 0.88vw, 2.25rem);
+    --step-3: clamp(1.83rem, 1.52rem + 1.38vw, 3rem);
+    --step-4: clamp(2.2rem, 1.7rem + 2.2vw, 4rem);
+    --step-hero: clamp(3rem, 1.6rem + 6.6vw, 7.6rem);
+
+    --space-3xs: clamp(0.25rem, 0.23rem + 0.1vw, 0.31rem);
+    --space-2xs: clamp(0.5rem, 0.47rem + 0.15vw, 0.63rem);
+    --space-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.94rem);
+    --space-s: clamp(1rem, 0.93rem + 0.33vw, 1.25rem);
+    --space-m: clamp(1.5rem, 1.4rem + 0.5vw, 1.88rem);
+    --space-l: clamp(2rem, 1.86rem + 0.66vw, 2.5rem);
+    --space-xl: clamp(3rem, 2.79rem + 1vw, 3.75rem);
+    --space-2xl: clamp(4rem, 3.6rem + 2vw, 6rem);
+    --space-3xl: clamp(6rem, 5rem + 5vw, 10rem);
+
+    /* Magazine grid track sizes; layout.css swaps them per breakpoint. */
+    --gutter: clamp(1.1rem, 0.5rem + 3vw, 3rem);
+    --text-w: 40rem;
+    --margin-w: 14rem;
+    --margin-gap: 2.5rem;
+    --toc-w: 12.5rem;
+    --toc-gap: 3rem;
+    --masthead-h: 3.25rem;
+
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
