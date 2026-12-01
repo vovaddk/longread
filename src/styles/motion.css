@@ -256,6 +256,13 @@
 
 /* Under reduced motion the lamp switch would do nothing, so it is hidden. */
 @media (prefers-reduced-motion: reduce) {
+  /* Small state changes (links, chart marks, the contents list) switch at once too. */
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+  }
+
   .switch {
     display: none;
   }
