@@ -44,12 +44,12 @@
    as layout shift. Line heights are unitless, so only widths matter. */
 @font-face {
   font-family: 'Newsreader fallback';
-  src: local('Georgia'), local('Times New Roman');
+  src: local('Georgia');
   size-adjust: 93.3%;
 }
 @font-face {
   font-family: 'Bodoni fallback';
-  src: local('Georgia'), local('Times New Roman');
+  src: local('Georgia');
   size-adjust: 103.5%;
 }
 @font-face {
@@ -60,8 +60,31 @@
 }
 @font-face {
   font-family: 'Martian fallback';
-  src: local('Consolas'), local('Menlo'), local('Courier New');
+  src: local('Consolas'), local('Menlo');
   size-adjust: 119.3%;
+}
+/* A size-adjust fits one typeface only, so systems without Georgia (Linux, Android)
+   get their own faces. Liberation is metric-compatible with Times and Courier New. */
+@font-face {
+  font-family: 'Newsreader fallback times';
+  src: local('Times New Roman'), local('Liberation Serif');
+  size-adjust: 102.2%;
+}
+@font-face {
+  font-family: 'Bodoni fallback times';
+  src: local('Times New Roman'), local('Liberation Serif');
+  size-adjust: 114.4%;
+}
+@font-face {
+  font-family: 'Bodoni fallback times';
+  src: local('Times New Roman Italic'), local('Liberation Serif Italic');
+  font-style: italic;
+  size-adjust: 108.9%;
+}
+@font-face {
+  font-family: 'Martian fallback courier';
+  src: local('Courier New'), local('Liberation Mono');
+  size-adjust: 107.1%;
 }
 
 @layer tokens {
@@ -70,9 +93,9 @@
        back to the property (see base.css). */
     color-scheme: light dark;
 
-    --font-display: 'Bodoni Moda', 'Bodoni fallback', 'Didot', Georgia, serif;
-    --font-body: 'Newsreader', 'Newsreader fallback', Georgia, 'Times New Roman', serif;
-    --font-mono: 'Martian Mono', 'Martian fallback', ui-monospace, monospace;
+    --font-display: 'Bodoni Moda', 'Bodoni fallback', 'Bodoni fallback times', 'Didot', Georgia, serif;
+    --font-body: 'Newsreader', 'Newsreader fallback', 'Newsreader fallback times', Georgia, 'Times New Roman', serif;
+    --font-mono: 'Martian Mono', 'Martian fallback', 'Martian fallback courier', ui-monospace, monospace;
 
     /* Raw palette, OKLCH. Paper and ink for day; night sea and lamp glow for dark. */
     --paper-day: oklch(96.4% 0.014 84);
